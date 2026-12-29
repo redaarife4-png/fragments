@@ -18,6 +18,19 @@ const categoryLabels: Record<string, { fr: string; en: string }> = {
 
 const formatDateFr = (d: Date) => d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
 const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: '2-digit', year: 'numeric' });
+
+// Load travel photos from public/uploads/voyages/{location}/
+// Any image file dropped in these folders will appear in the carousel automatically
+const montrealPhotos = import.meta.glob('/public/uploads/voyages/montreal/*.{jpg,jpeg,png,webp}', { eager: true });
+const mexiquePhotos = import.meta.glob('/public/uploads/voyages/mexique/*.{jpg,jpeg,png,webp}', { eager: true });
+
+const buildPhotoList = (modules: Record<string, any>) =>
+  Object.keys(modules)
+    .sort()
+    .map((p) => p.replace('/public', ''));
+
+const montrealList = buildPhotoList(montrealPhotos);
+const mexiqueList = buildPhotoList(mexiquePhotos);
 ---
 
 <BaseLayout title="Fragments — Reda Arif">
@@ -31,6 +44,7 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
         <a href="#maintenant"><span lang="fr">maintenant</span><span lang="en">now</span></a>
         <a href="#ecrits"><span lang="fr">écrits</span><span lang="en">writing</span></a>
         <a href="#avis"><span lang="fr">avis</span><span lang="en">takes</span></a>
+        <a href="#voyages"><span lang="fr">voyages</span><span lang="en">travels</span></a>
         <a href="#a-propos"><span lang="fr">à propos</span><span lang="en">about</span></a>
         <button class="lang-toggle" id="langToggle" aria-label="Switch language">
           <span class="label fr-label">fr</span><span class="sep">·</span><span class="label en-label">en</span>
@@ -38,30 +52,38 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
       </nav>
     </header>
 
+    <!-- ========== HERO ========== -->
     <section class="hero">
       <h1>
         <span lang="fr">Reda, <em>en notes</em></span>
-        <span lang="en">Reda, <em>taking notes</em></span>
+        <span lang="en">Reda, <em>in Notes</em></span>
       </h1>
       <div class="intro">
         <div lang="fr">
-          <p>Salut. Je m'appelle Reda. Je vis à Montréal depuis 2018, après une enfance à Casablanca et un détour par Paris. Trois langues, deux passeports, une moto que je ne sais pas encore conduire.</p>
-          <p>Le jour, je fais de la supply chain — l'art ingrat de prédire combien de boîtes une marque va vendre pour ne manquer de rien et pas en avoir trop. Le soir, j'écris des essais trop longs, je code des outils dont personne ne se servira, et je pense beaucoup trop au prochain endroit où j'aimerais aller.</p>
-          <p>Ici tu trouveras : des essais quand un sujet me tient éveillé. Des photos quand je voyage. Des avis sans filtre quand j'en peux plus de garder mes opinions pour les apéros. Parfois juste l'album que j'écoute en boucle. Reste un peu — c'est plus intéressant que ton fil LinkedIn.</p>
+          <p><em>Hello, world.</em> Bienvenue dans le mien. Ici, ça part un peu dans tous les sens. Moi aussi.</p>
+          <p>Moi, c'est Reda. J'ai grandi à Casablanca et je vis aujourd'hui à Montréal. Ancien basketteur, passionné de football et joueur d'échecs, je passe d'un terrain à un échiquier avec la même envie de gagner.</p>
+          <p>Je prends trop de photos et j'ai toujours un onglet ouvert sur une nouvelle technologie, une invention improbable ou un prochain voyage. Je peux passer d'une œuvre croisée au hasard à une idée qui refuse de me lâcher, puis à un projet lancé « juste pour voir » où il pourrait mener.</p>
+          <p>Ici, tu trouveras des voyages, du sport, de l'art, des technologies que j'essaie de comprendre et des opinions pas toujours consensuelles. Certaines notes auront mûri pendant des semaines. D'autres seront probablement nées cinq minutes avant leur publication.</p>
+          <p>Entre deux sujets sérieux, tu croiseras aussi mon chat. Il a exigé sa propre rubrique.</p>
+          <p class="closing">Fais comme chez toi. Lui, en tout cas, ne s'est pas gêné.</p>
         </div>
         <div lang="en">
-          <p>Hi. I'm Reda. I've lived in Montréal since 2018, after a childhood in Casablanca and a stint in Paris. Three languages, two passports, a motorcycle I don't yet know how to ride.</p>
-          <p>By day, I do supply chain — the unglamorous art of predicting how many boxes a brand will sell so we don't run out, and don't end up with too many. By night, I write essays that go on too long, code tools no one else will use, and think way too much about the next place I want to go.</p>
-          <p>Here you'll find: essays when a topic keeps me up. Photos when I travel. Unfiltered takes when I'm done keeping my opinions for dinner parties. Sometimes just the album I'm playing on repeat. Stick around — it's more interesting than your LinkedIn feed.</p>
+          <p><em>Hello, world.</em> Welcome to mine. Things are a little all over the place here. So am I.</p>
+          <p>I'm Reda. I grew up in Casablanca and now live in Montréal. A former basketball player, football enthusiast, and chess player, I bring the same drive to win to the court, the pitch, and the board.</p>
+          <p>I take too many photos and always have a tab open about a new technology, some unexpected invention, or my next trip. I can go from a piece of art I stumble upon to an idea I can't shake, then to a project started "just to see" where it might lead.</p>
+          <p>Here you'll find travel stories, sports, art, technology I'm trying to understand, and opinions that don't always follow the crowd. Some notes simmer for weeks. Others are probably born five minutes before I hit publish.</p>
+          <p>In between the serious stuff, you'll also run into my cat. He insisted on having his own section.</p>
+          <p class="closing">Make yourself at home. He certainly did.</p>
         </div>
       </div>
       <div class="signature">
         <span class="dot"></span>
-        <span lang="fr">Actuellement · Montréal, −4°C</span>
-        <span lang="en">Currently · Montréal, 25°F</span>
+        <span lang="fr">Places, stories, and ideas worth keeping.</span>
+        <span lang="en">Places, stories, and ideas worth keeping.</span>
       </div>
     </section>
 
+    <!-- ========== 01 · MAINTENANT ========== -->
     <section class="section" id="maintenant">
       <div class="section-header">
         <span class="section-num">01</span>
@@ -69,77 +91,116 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
           <span lang="fr">Maintenant</span><span lang="en">Now</span>
         </h2>
         <span class="section-meta">
-          <span lang="fr">m.à.j 15.03.26</span><span lang="en">updated 03.15.26</span>
+          <span lang="fr">m.à.j déc. 2026</span><span lang="en">updated Dec 2026</span>
         </span>
       </div>
-      <ul class="now-list" lang="fr">
-        <li>En recherche active d'un poste en planification ou en conseil. <em>Préférence : Montréal, ouvert à ailleurs.</em></li>
-        <li>J'apprends à conduire une moto. Cours Classe 6A en avril.</li>
-        <li>Je relis <em>The Goal</em> de Goldratt. Différent à 30 ans qu'à 22.</li>
-        <li>J'écoute beaucoup de musique du Sahel ces temps-ci.</li>
-        <li>Je construis ce blog. Tu es en train de le lire.</li>
-        <li>Je pense au GMAT. Trop probablement. Pas encore assez sérieusement.</li>
-      </ul>
-      <ul class="now-list" lang="en">
-        <li>Actively looking for a role in planning or consulting. <em>Preference: Montréal, open to elsewhere.</em></li>
-        <li>Learning to ride a motorcycle. Class 6A course in April.</li>
-        <li>Re-reading <em>The Goal</em> by Goldratt. Hits differently at 30 than at 22.</li>
-        <li>Listening to a lot of Sahelian music these days.</li>
-        <li>Building this blog. You're reading it.</li>
-        <li>Thinking about the GMAT. Probably too much. Not seriously enough yet.</li>
-      </ul>
+
+      <div class="now-grid">
+        <div class="now-item">
+          <h4><span lang="fr">Sur l'échiquier</span><span lang="en">On the board</span></h4>
+          <p lang="fr">Objectif : atteindre 2 000 Elo sur Chess.com avant 2027. <em>(Actuellement autour de 1 400.)</em></p>
+          <p lang="en">Goal: reach 2,000 Elo on Chess.com before 2027. <em>(Currently around 1,400.)</em></p>
+        </div>
+
+        <div class="now-item">
+          <h4><span lang="fr">En écriture</span><span lang="en">Writing</span></h4>
+          <p lang="fr">Un article de fond sur ce que l'intelligence artificielle change réellement dans la supply chain, au-delà des promesses et des mots à la mode.</p>
+          <p lang="en">A long-form piece on what AI actually changes in supply chains, beyond the promises and the buzzwords.</p>
+        </div>
+
+        <div class="now-item">
+          <h4><span lang="fr">En lecture</span><span lang="en">Reading</span></h4>
+          <p lang="fr"><em>Poor Charlie's Almanack: The Essential Wit and Wisdom of Charles T. Munger.</em> J'en suis déjà à souligner plus de passages que prévu.</p>
+          <p lang="en"><em>Poor Charlie's Almanack: The Essential Wit and Wisdom of Charles T. Munger.</em> Already underlining more passages than planned.</p>
+        </div>
+
+        <div class="now-item">
+          <h4><span lang="fr">Sur mon radar</span><span lang="en">On my radar</span></h4>
+          <p lang="fr">Les machines qui apprennent dans des mondes simulés avant d'agir dans le réel — robots autonomes, jumeaux numériques, intelligence incarnée.</p>
+          <p lang="en">Machines that learn in simulated worlds before acting in the real one — autonomous robots, digital twins, embodied intelligence.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- ========== 02 · ÉCRITS ========== -->
     <section class="section" id="ecrits">
       <div class="section-header">
         <span class="section-num">02</span>
         <h2 class="section-title">
-          <span lang="fr">Écrits récents</span><span lang="en">Recent writing</span>
+          <span lang="fr">Écrits</span><span lang="en">Writing</span>
         </h2>
         <span class="section-meta">
-          <span lang="fr">{recentPosts.length} / {allPosts.length} entrées</span>
-          <span lang="en">{recentPosts.length} / {allPosts.length} entries</span>
+          {allPosts.length > 0 && (
+            <>
+              <span lang="fr">{recentPosts.length} / {allPosts.length} entrées</span>
+              <span lang="en">{recentPosts.length} / {allPosts.length} entries</span>
+            </>
+          )}
         </span>
       </div>
 
-      {recentPosts.map((post) => {
-        const dateObj = new Date(post.data.date);
-        const cat = categoryLabels[post.data.category] ?? { fr: post.data.category, en: post.data.category };
-        const url = `/essai/${post.id}`;
-        return (
-          <article class="post">
-            <div class="meta">
-              <span lang="fr">{formatDateFr(dateObj)}</span>
-              <span lang="en">{formatDateEn(dateObj)}</span>
-              <span class="sep">/</span>
-              <span lang="fr">{cat.fr}</span>
-              <span lang="en">{cat.en}</span>
+      {recentPosts.length > 0 ? (
+        <>
+          {recentPosts.map((post) => {
+            const dateObj = new Date(post.data.date);
+            const cat = categoryLabels[post.data.category] ?? { fr: post.data.category, en: post.data.category };
+            const url = `/essai/${post.id}`;
+            return (
+              <article class="post">
+                <div class="meta">
+                  <span lang="fr">{formatDateFr(dateObj)}</span>
+                  <span lang="en">{formatDateEn(dateObj)}</span>
+                  <span class="sep">/</span>
+                  <span lang="fr">{cat.fr}</span>
+                  <span lang="en">{cat.en}</span>
+                </div>
+                <h3>
+                  <a href={url} lang="fr">{post.data.title_fr}</a>
+                  <a href={url} lang="en">{post.data.title_en}</a>
+                </h3>
+                <p class="excerpt" lang="fr">{post.data.excerpt_fr}</p>
+                <p class="excerpt" lang="en">{post.data.excerpt_en}</p>
+                <a class="read-more" href={url}>
+                  <span lang="fr">Lire →</span><span lang="en">Read →</span>
+                </a>
+              </article>
+            );
+          })}
+        </>
+      ) : (
+        <div class="coming-soon">
+          <p class="brewing" lang="fr"><em>Quelque chose mijote.</em></p>
+          <p class="brewing" lang="en"><em>Something's brewing.</em></p>
+
+          <p class="coming-intro" lang="fr">Le premier article arrive bientôt. Laisse ton adresse e-mail et je te préviens dès qu'il est en ligne.</p>
+          <p class="coming-intro" lang="en">First piece coming soon. Drop your email and I'll let you know when it's live.</p>
+
+          <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form">
+            <input type="hidden" name="form-name" value="newsletter" />
+            <p class="honeypot"><label>Don't fill this out: <input name="bot-field" /></label></p>
+            <div class="form-row">
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder=""
+                data-placeholder-fr="ton@email.com"
+                data-placeholder-en="your@email.com"
+                aria-label="Email"
+              />
+              <button type="submit">
+                <span lang="fr">Me prévenir</span><span lang="en">Notify me</span>
+              </button>
             </div>
-            <h3>
-              <a href={url} lang="fr">{post.data.title_fr}</a>
-              <a href={url} lang="en">{post.data.title_en}</a>
-            </h3>
-            <p class="excerpt" lang="fr">{post.data.excerpt_fr}</p>
-            <p class="excerpt" lang="en">{post.data.excerpt_en}</p>
-            <a class="read-more" href={url}>
-              <span lang="fr">Lire →</span><span lang="en">Read →</span>
-            </a>
-          </article>
-        );
-      })}
+          </form>
 
-      {recentPosts.length === 0 && (
-        <p style="color: var(--muted); font-style: italic;">
-          <span lang="fr">Aucun article publié pour le moment. Créez-en un via <a href="/admin/">l'admin</a>.</span>
-          <span lang="en">No articles published yet. Create one via <a href="/admin/">the admin</a>.</span>
-        </p>
+          <p class="no-spam" lang="fr">Pas de spam. Je n'écris déjà pas assez souvent pour ça.</p>
+          <p class="no-spam" lang="en">No spam. I don't write often enough for that.</p>
+        </div>
       )}
-
-      <a href="#" class="archive-link">
-        <span lang="fr">Toutes les entrées →</span><span lang="en">All entries →</span>
-      </a>
     </section>
 
+    <!-- ========== 03 · AVIS SANS FILTRE ========== -->
     <section class="section" id="avis">
       <div class="section-header">
         <span class="section-num">03</span>
@@ -147,38 +208,44 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
           <span lang="fr">Avis sans filtre</span><span lang="en">Unfiltered takes</span>
         </h2>
         <span class="section-meta">
-          <span lang="fr">à lire avec un café</span><span lang="en">read with coffee</span>
+          <span lang="fr">à lire avec un café</span><span lang="en">read with a coffee</span>
         </span>
       </div>
-      <p class="avis-intro" lang="fr">Ce que je pense vraiment sur des sujets dont on ne parle pas franchement. Pas pour provoquer. Pour ne plus avoir à me taire à voix basse.</p>
-      <p class="avis-intro" lang="en">What I actually think about things people don't talk about openly. Not for shock value. Because I'm tired of muttering them under my breath.</p>
+
+      <p class="avis-intro" lang="fr">Des opinions parfois réfléchies pendant des semaines, parfois nées cinq minutes après un match ou un film. Je peux changer d'avis. Sauf peut-être sur le Real.</p>
+      <p class="avis-intro" lang="en">Opinions sometimes chewed over for weeks, sometimes born five minutes after a match or a movie. I can change my mind. Except maybe about Real Madrid.</p>
 
       <div class="avis-list">
+
         <article class="avis-item">
           <div class="avis-tag">
-            <span lang="fr">À chaud</span><span lang="en">Hot take</span>
+            <span lang="fr">À prendre ou à laisser</span><span lang="en">Take it or leave it</span>
           </div>
           <div class="avis-content">
             <h4>
-              <a href="#" lang="fr">Le MBA, ce mirage</a>
-              <a href="#" lang="en">The MBA mirage</a>
+              <span lang="fr">Le Real Madrid est le plus grand club de l'histoire</span>
+              <span lang="en">Real Madrid is the greatest club in history</span>
             </h4>
-            <p lang="fr">J'ai longtemps cru qu'un MBA à 150k$ était la voie royale. Maintenant que j'ai discuté avec assez de diplômés, j'ai des doutes — et personne autour de moi n'en parle honnêtement.</p>
-            <p lang="en">I long believed a $150k MBA was the royal road. After talking to enough graduates, I have doubts — and no one around me discusses this honestly.</p>
+            <p lang="fr">Je sais que certains vont citer le Barça, Milan ou Liverpool. Je les écouterai.</p>
+            <p lang="fr">Puis je continuerai de penser que le dossier est fermé.</p>
+            <p lang="en">I know some will bring up Barça, Milan or Liverpool. I'll listen.</p>
+            <p lang="en">Then I'll keep thinking the case is closed.</p>
           </div>
         </article>
 
         <article class="avis-item">
           <div class="avis-tag">
-            <span lang="fr">Honnête</span><span lang="en">Honest</span>
+            <span lang="fr">À contre-courant</span><span lang="en">Against the grain</span>
           </div>
           <div class="avis-content">
             <h4>
-              <a href="#" lang="fr">L'intégration au Québec, vue d'en bas</a>
-              <a href="#" lang="en">Integration in Québec, from the ground up</a>
+              <span lang="fr">Spider-Man: Brand New Day est beaucoup trop surcoté</span>
+              <span lang="en">Spider-Man: Brand New Day is seriously overrated</span>
             </h4>
-            <p lang="fr">Six ans ici, et il y a des choses qu'on dit en privé entre immigrés qu'on ne dit jamais publiquement. Je vais essayer d'en dire quelques-unes proprement.</p>
-            <p lang="en">Six years here, and there are things immigrants say privately that they never say in public. I'm going to try to say a few of them clearly.</p>
+            <p lang="fr">J'ai passé un bon moment. Vraiment. Mais entre un bon film et un chef-d'œuvre, il y a quand même quelques étages.</p>
+            <p lang="fr">J'ai l'impression que l'enthousiasme a commencé avant même la fin du générique. On en reparle dans six mois.</p>
+            <p lang="en">I had a good time. Really. But between a good film and a masterpiece, there are still a few floors to climb.</p>
+            <p lang="en">Feels like the enthusiasm started before the credits even rolled. Let's talk again in six months.</p>
           </div>
         </article>
 
@@ -188,152 +255,158 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
           </div>
           <div class="avis-content">
             <h4>
-              <a href="#" lang="fr">Pourquoi je n'irai plus aux événements de réseautage</a>
-              <a href="#" lang="en">Why I'm done with networking events</a>
+              <span lang="fr">Voyager ne rend pas automatiquement plus ouvert d'esprit</span>
+              <span lang="en">Traveling doesn't automatically make you more open-minded</span>
             </h4>
-            <p lang="fr">Et ce que je fais à la place pour rencontrer des gens utiles à ma carrière. Indice : ce n'est pas une autre application LinkedIn.</p>
-            <p lang="en">And what I do instead to meet people who matter to my career. Hint: it's not another LinkedIn app.</p>
+            <p lang="fr">J'adore voyager, mais prendre l'avion ne rend pas automatiquement curieux. On peut visiter dix pays, prendre de belles photos et revenir avec exactement les mêmes certitudes.</p>
+            <p lang="fr">Je dis ça en tant que personne qui prend probablement beaucoup trop de photos.</p>
+            <p lang="en">I love traveling, but boarding a plane doesn't make you curious. You can visit ten countries, take beautiful photos, and come back with exactly the same certainties.</p>
+            <p lang="en">Saying this as someone who probably takes way too many photos.</p>
           </div>
         </article>
 
         <article class="avis-item">
           <div class="avis-tag">
-            <span lang="fr">Tabou</span><span lang="en">Taboo</span>
+            <span lang="fr">Contrepoint</span><span lang="en">Counterpoint</span>
           </div>
           <div class="avis-content">
             <h4>
-              <a href="#" lang="fr">Sur le retour au pays qu'on n'envisage pas</a>
-              <a href="#" lang="en">On the homecoming I'm not planning</a>
+              <span lang="fr">L'intelligence artificielle rend la médiocrité plus difficile à repérer</span>
+              <span lang="en">AI makes mediocrity harder to spot</span>
             </h4>
-            <p lang="fr">La question que les amis restés au Maroc finissent toujours par poser, et la réponse que personne ne veut entendre. Ni eux. Ni moi.</p>
-            <p lang="en">The question my friends back in Morocco always end up asking, and the answer no one wants to hear. Not them. Not me.</p>
+            <p lang="fr">Je suis fasciné par l'IA et j'ouvre beaucoup trop d'onglets à son sujet. Mais elle permet aussi de produire des textes propres, convaincants et complètement vides.</p>
+            <p lang="fr">Aujourd'hui, bien écrire ne suffit plus. Il faut encore avoir quelque chose à dire.</p>
+            <p lang="en">I'm fascinated by AI and have way too many tabs open about it. But it also lets people produce clean, convincing, and completely empty writing.</p>
+            <p lang="en">Writing well isn't enough anymore. You still need to have something to say.</p>
           </div>
         </article>
+
+        <article class="avis-item">
+          <div class="avis-tag">
+            <span lang="fr">Personnel</span><span lang="en">Personal</span>
+          </div>
+          <div class="avis-content">
+            <h4>
+              <span lang="fr">Avoir deux chez-soi, c'est parfois ne se sentir complètement chez soi nulle part</span>
+              <span lang="en">Having two homes sometimes means feeling fully at home nowhere</span>
+            </h4>
+            <p lang="fr">Quand je suis à Montréal, Casablanca me manque. Quand je retourne à Casablanca, certaines choses de Montréal me manquent.</p>
+            <p lang="fr">C'est pratique : où que je sois, il y a toujours un endroit à regretter.</p>
+            <p lang="fr">J'ai longtemps pensé qu'il fallait choisir où je me sentais chez moi. Peut-être que la réponse est simplement : les deux, mais jamais de la même manière.</p>
+            <p lang="en">When I'm in Montréal, I miss Casablanca. When I go back to Casablanca, I miss certain things about Montréal.</p>
+            <p lang="en">Convenient: wherever I am, there's always somewhere to miss.</p>
+            <p lang="en">I long thought I had to choose where I felt at home. Maybe the answer is simply: both, but never in the same way.</p>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section class="section" id="rotation">
+    <!-- ========== 04 · CARNETS DE VOYAGE ========== -->
+    <section class="section" id="voyages">
       <div class="section-header">
         <span class="section-num">04</span>
         <h2 class="section-title">
-          <span lang="fr">En rotation</span><span lang="en">In rotation</span>
+          <span lang="fr">Carnets de voyage</span><span lang="en">Travel notebooks</span>
         </h2>
         <span class="section-meta">
-          <span lang="fr">ce mois-ci</span><span lang="en">this month</span>
+          <span lang="fr">02 lieux</span><span lang="en">02 places</span>
         </span>
       </div>
-      <div class="rotation-grid">
-        <div class="rotation-col">
-          <h4><span lang="fr">Je lis</span><span lang="en">Reading</span></h4>
-          <div class="rotation-item">
-            <span class="title">The Goal</span>
-            <span class="by">Eliyahu Goldratt</span>
-          </div>
-          <div class="rotation-item">
-            <span class="title">
-              <span lang="fr">Le Pain Nu</span><span lang="en">For Bread Alone</span>
-            </span>
-            <span class="by">Mohamed Choukri</span>
-          </div>
-          <div class="rotation-item">
-            <span class="title">Slow Productivity</span>
-            <span class="by">Cal Newport</span>
-          </div>
-        </div>
 
-        <div class="rotation-col">
-          <h4><span lang="fr">J'écoute</span><span lang="en">Listening</span></h4>
-          <div class="rotation-item">
-            <span class="title">Amatssou</span>
-            <span class="by">Tinariwen</span>
-          </div>
-          <div class="rotation-item">
-            <span class="title">Ya Nass</span>
-            <span class="by">Yasmine Hamdan</span>
-          </div>
-        </div>
+      <p class="voyages-intro" lang="fr">Deux lieux pour commencer. Le reste suivra.</p>
+      <p class="voyages-intro" lang="en">Two places to start with. More to come.</p>
 
-        <div class="rotation-col">
-          <h4><span lang="fr">Je regarde</span><span lang="en">Watching</span></h4>
-          <div class="rotation-item">
-            <span class="title">Le Bureau des Légendes</span>
-            <span class="by">
-              <span lang="fr">saison 4</span><span lang="en">season 4</span>
-            </span>
-          </div>
-          <div class="rotation-item">
-            <span class="title">Free Solo</span>
-            <span class="by">
-              <span lang="fr">documentaire, 2018</span><span lang="en">documentary, 2018</span>
-            </span>
-          </div>
+      <div class="voyage-block">
+        <div class="voyage-label">
+          <h4>Montréal</h4>
+          <span class="when" lang="fr">depuis 2021</span>
+          <span class="when" lang="en">since 2021</span>
         </div>
+        {montrealList.length > 0 ? (
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-track">
+              {montrealList.map((src, i) => (
+                <div class="carousel-slide">
+                  <img src={src} alt={`Montréal ${i + 1}`} loading="lazy" />
+                </div>
+              ))}
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous">←</button>
+            <button class="carousel-btn next" aria-label="Next">→</button>
+            <div class="carousel-dots">
+              {montrealList.map((_, i) => (
+                <span class="dot" data-index={i}></span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="carousel-empty">
+            <p lang="fr">Les photos arrivent bientôt.</p>
+            <p lang="en">Photos coming soon.</p>
+          </div>
+        )}
       </div>
+
+      <div class="voyage-block">
+        <div class="voyage-label">
+          <h4>Mexique</h4>
+          <span class="when" lang="fr">octobre 2025</span>
+          <span class="when" lang="en">October 2025</span>
+        </div>
+        {mexiqueList.length > 0 ? (
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-track">
+              {mexiqueList.map((src, i) => (
+                <div class="carousel-slide">
+                  <img src={src} alt={`Mexique ${i + 1}`} loading="lazy" />
+                </div>
+              ))}
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous">←</button>
+            <button class="carousel-btn next" aria-label="Next">→</button>
+            <div class="carousel-dots">
+              {mexiqueList.map((_, i) => (
+                <span class="dot" data-index={i}></span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="carousel-empty">
+            <p lang="fr">Les photos arrivent bientôt.</p>
+            <p lang="en">Photos coming soon.</p>
+          </div>
+        )}
+      </div>
+
+      <p class="voyages-outro" lang="fr"><em>Bientôt : les carnets complets, avec les histoires derrière les photos.</em></p>
+      <p class="voyages-outro" lang="en"><em>Coming soon: the full notebooks, with the stories behind the photos.</em></p>
     </section>
 
-    <section class="section" id="projets">
+    <!-- ========== 05 · À PROPOS ========== -->
+    <section class="section" id="a-propos">
       <div class="section-header">
         <span class="section-num">05</span>
         <h2 class="section-title">
-          <span lang="fr">Projets parallèles</span><span lang="en">Side projects</span>
-        </h2>
-        <span class="section-meta">
-          <span lang="fr">03 actifs</span><span lang="en">03 active</span>
-        </span>
-      </div>
-      <div class="projects">
-        <div class="project">
-          <div class="info">
-            <span class="label">
-              <span lang="fr">Outil — Python</span><span lang="en">Tool — Python</span>
-            </span>
-            <h4>
-              <span lang="fr">Assistant de réunion temps-réel</span>
-              <span lang="en">Real-time meeting assistant</span>
-            </h4>
-            <p lang="fr">Un petit app macOS qui transcrit ce qui se dit pendant un appel et suggère des réponses. Construit pour préparer mes entretiens.</p>
-            <p lang="en">A small macOS app that transcribes what's said during a call and suggests answers. Built to prep for my own interviews.</p>
-          </div>
-          <span class="year">2025 →</span>
-        </div>
-
-        <div class="project">
-          <div class="info">
-            <span class="label">
-              <span lang="fr">Écriture</span><span lang="en">Writing</span>
-            </span>
-            <h4>
-              <span lang="fr">Ce carnet</span><span lang="en">This notebook</span>
-            </h4>
-            <p lang="fr">Le site que tu lis. Construit avec Astro, sans CMS, sans tracker, sans newsletter qui te suit partout.</p>
-            <p lang="en">The site you're reading. Built with Astro, no CMS, no trackers, no newsletter that follows you around.</p>
-          </div>
-          <span class="year">2026 →</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="a-propos">
-      <div class="section-header">
-        <span class="section-num">06</span>
-        <h2 class="section-title">
-          <span lang="fr">À propos, plus longuement</span><span lang="en">More about me</span>
+          <span lang="fr">À propos</span><span lang="en">About</span>
         </h2>
       </div>
       <div class="about">
         <div lang="fr">
-          <p>Né à Casablanca. Études d'ingénierie là-bas, puis un master à Polytechnique Montréal.</p>
-          <p>Je passe mes journées avec des chiffres — prévisions, inventaires, capacités de production. Mes soirées sont plus variées : du code pour le plaisir, des essais qui prennent un mois à finir, et la lente acceptation que je suis devenu quelqu'un qui aime l'hiver.</p>
+          <p>Né à Casablanca. Je vis à Montréal.</p>
+          <p>Le jour, je travaille dans la supply chain. Le reste du temps, je cours après les idées qui m'intriguent et les endroits qui me dépaysent — avec un appareil photo rarement loin, et une partie d'échecs en cours sur Chess.com.</p>
+          <p>Ce carnet est un endroit où je range ce qui mérite d'être gardé. Il laissera toujours quelques zones d'ombre. C'est voulu.</p>
         </div>
         <div lang="en">
-          <p>Born in Casablanca. Engineering studies there, then a master's at Polytechnique Montréal.</p>
-          <p>I spend my days with numbers — forecasts, inventories, production capacities. My evenings are more varied: code for fun, essays that take a month to finish, and the slow acceptance that I've become someone who likes winter.</p>
+          <p>Born in Casablanca. Living in Montréal.</p>
+          <p>By day, I work in supply chain. The rest of the time, I chase ideas that catch my attention and places that take me out of my routine — with a camera rarely far away, and a chess game in progress on Chess.com.</p>
+          <p>This notebook is where I keep what feels worth keeping. It will always leave a few things in shadow. That's on purpose.</p>
         </div>
 
         <div class="about-meta">
           <div class="row">
             <span class="key"><span lang="fr">Basé à</span><span lang="en">Based in</span></span>
-            <span class="val"><span lang="fr">Montréal, depuis 2018</span><span lang="en">Montréal, since 2018</span></span>
+            <span class="val">Montréal</span>
           </div>
           <div class="row">
             <span class="key"><span lang="fr">Langues</span><span lang="en">Languages</span></span>
@@ -349,14 +422,82 @@ const formatDateEn = (d: Date) => d.toLocaleDateString('en-US', { month: 'long',
 
     <footer class="footer">
       <div>
-        <span lang="fr">© Reda Arif · 2026</span>
-        <span lang="en">© Reda Arif · 2026</span>
+        <span>© Reda Arif · 2026</span>
       </div>
       <div>
-        <a href="#">RSS</a>
         <a href="#a-propos">Contact</a>
       </div>
     </footer>
 
   </div>
+
+  <!-- Carousel script: works with any number of photos -->
+  <script is:inline>
+    (function() {
+      function initCarousel(carousel) {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const prevBtn = carousel.querySelector('.carousel-btn.prev');
+        const nextBtn = carousel.querySelector('.carousel-btn.next');
+        const dots = carousel.querySelectorAll('.carousel-dots .dot');
+        if (!track || slides.length === 0) return;
+
+        let index = 0;
+        const total = slides.length;
+        let autoplayTimer = null;
+
+        function goTo(i) {
+          index = (i + total) % total;
+          track.style.transform = 'translateX(-' + (index * 100) + '%)';
+          dots.forEach((dot, j) => dot.classList.toggle('active', j === index));
+        }
+
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        function startAutoplay() {
+          if (total < 2) return;
+          stopAutoplay();
+          autoplayTimer = setInterval(next, 4500);
+        }
+        function stopAutoplay() {
+          if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function() { prev(); stopAutoplay(); });
+        if (nextBtn) nextBtn.addEventListener('click', function() { next(); stopAutoplay(); });
+        dots.forEach((dot, i) => dot.addEventListener('click', function() { goTo(i); stopAutoplay(); }));
+
+        carousel.addEventListener('mouseenter', stopAutoplay);
+        carousel.addEventListener('mouseleave', startAutoplay);
+
+        // Touch swipe
+        let startX = 0;
+        track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener('touchend', function(e) {
+          const diff = startX - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 40) { diff > 0 ? next() : prev(); stopAutoplay(); }
+        }, { passive: true });
+
+        goTo(0);
+        if (carousel.dataset.autoplay === 'true') startAutoplay();
+      }
+
+      document.querySelectorAll('.carousel').forEach(initCarousel);
+    })();
+
+    // Email placeholder swapping based on language
+    (function() {
+      const emailInput = document.querySelector('input[type="email"]');
+      if (!emailInput) return;
+      function updatePlaceholder() {
+        const lang = document.documentElement.getAttribute('data-lang') || 'fr';
+        const attr = 'data-placeholder-' + lang;
+        emailInput.setAttribute('placeholder', emailInput.getAttribute(attr) || '');
+      }
+      updatePlaceholder();
+      const toggle = document.getElementById('langToggle');
+      if (toggle) toggle.addEventListener('click', function() { setTimeout(updatePlaceholder, 10); });
+    })();
+  </script>
 </BaseLayout>

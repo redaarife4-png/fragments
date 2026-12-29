@@ -496,3 +496,238 @@ html[data-lang="en"] .lang-toggle .en-label {
   .article-body > [lang] > p:first-child::first-letter { font-size: 4.6em; }
   .article-body blockquote { font-size: 22px; margin: 1.6em 0; }
 }
+
+/* ========== NEW SECTIONS (Dec 2026 refresh) ========== */
+
+/* Hero closing line — muted & slightly italic */
+.hero .intro .closing {
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 1.6em;
+}
+
+/* Signature — the "Places, stories, and ideas worth keeping." tagline */
+.hero .signature { font-size: 10px; text-transform: uppercase; }
+
+/* ========== 01 · MAINTENANT — grid with 4 small cards ========== */
+.now-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  margin-top: 8px;
+}
+.now-item h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.now-item p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.now-item p em { color: var(--muted); font-style: italic; }
+
+/* ========== 02 · ÉCRITS — coming soon + newsletter form ========== */
+.coming-soon { margin-top: 12px; max-width: 540px; }
+.coming-soon .brewing {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 320;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 20px;
+  font-variation-settings: "opsz" 72;
+}
+.coming-soon .coming-intro {
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+.newsletter-form .honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-row {
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--hairline);
+  padding: 4px 4px 4px 14px;
+  background: transparent;
+  transition: border-color 0.2s;
+}
+.form-row:focus-within { border-color: var(--ink); }
+.form-row input[type="email"] {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 10px 0;
+  outline: none;
+  letter-spacing: 0.02em;
+}
+.form-row input[type="email"]::placeholder { color: var(--hairline); }
+.form-row button {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 10px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.form-row button:hover { background: var(--muted); }
+.no-spam {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ========== 04 · CARNETS DE VOYAGE ========== */
+.voyages-intro {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 320;
+  font-size: 22px;
+  color: var(--muted);
+  margin-bottom: 36px;
+  line-height: 1.3;
+  font-variation-settings: "opsz" 72;
+}
+.voyage-block { margin-bottom: 48px; }
+.voyage-label {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.voyage-label h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.voyage-label .when {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  background: var(--hairline-soft);
+  aspect-ratio: 4 / 3;
+  user-select: none;
+}
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(22, 24, 33, 0.65);
+  color: var(--paper);
+  border: none;
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.carousel:hover .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: var(--ink); }
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.carousel-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(236, 237, 231, 0.5);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.carousel-dots .dot.active { background: var(--paper); }
+
+/* Empty state */
+.carousel-empty {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--hairline-soft);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.voyages-outro {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ========== MOBILE — new sections ========== */
+@media (max-width: 600px) {
+  .now-grid { grid-template-columns: 1fr; gap: 24px; }
+  .voyage-label { flex-wrap: wrap; gap: 8px; }
+  .voyage-label h4 { font-size: 22px; }
+  .carousel { aspect-ratio: 1 / 1; }
+  .carousel-empty { aspect-ratio: 1 / 1; }
+  .carousel-btn { opacity: 0.8; width: 32px; height: 32px; }
+  .form-row { flex-direction: column; padding: 4px; }
+  .form-row input[type="email"] { padding: 12px 10px; }
+  .form-row button { width: 100%; padding: 12px; }
+  .coming-soon .brewing { font-size: 24px; }
+}
